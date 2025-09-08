@@ -1,4 +1,4 @@
-- name: Setup Roboshop Project
+- name: Setup RoboSpice Project
   hosts: all
   roles:
      - "{{  role_name  }}"
