@@ -1,0 +1,31 @@
+#cp mongo.repo /etc/yum.repos.d/mongo.repo
+#dnf install mongodb-org -y
+#sed -i  's/127.0.0.1/0.0.0.0/g'
+#systemctl enable mongod
+#systemctl start mongod
+#systemctl restart mongod
+
+- name: Copy a file
+  ansible.builtin.copy:
+    src: mongo.repo
+    dest: /etc/yum.repos.d/mongo.repo
+
+
+- name: Install Mongodb
+  ansible.builtin.dnf:
+    name: mongodb-org
+    state: latest
+
+- name: Update the MongoDB listen adddress
+  ansible.builtin.replace:
+    path: /etc/mongod.conf
+    regexp: '127.0.0.1'
+    replace: '0.0.0.0'
+
+- name: Start MongoDB service
+  ansible.builtin.systemd_service:
+   -  name: mongod
+      state : started
+      enabled : yes
+
+
